@@ -4,20 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b18">
-<title>Indian Stock Market Assistant | AI Financial Hub</title>
+<meta name="theme-color" content="#090909">
+<title>Indian Stock Market Assistant | Royal Edition</title>
 
 <style>
 :root {
-  --bg:#050b18;
-  --panel:#0c172b;
-  --panel2:#101f38;
-  --cyan:#00e5ff;
-  --blue:#398cff;
-  --purple:#9d73ff;
-  --text:#eaf5ff;
-  --muted:#91a5c2;
-  --border:rgba(76,177,255,.19);
+  --bg:#090909;
+  --panel:#15130f;
+  --panel2:#201b12;
+  --gold:#e9c46a;
+  --gold2:#bd9140;
+  --light:#fff4d6;
+  --muted:#b5a98d;
+  --border:rgba(233,196,106,.24);
 }
 
 * {
@@ -30,50 +29,31 @@ html {
 
 body {
   margin:0;
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
+  color:var(--light);
+  font-family:Arial,Helvetica,sans-serif;
   background:
-    radial-gradient(ellipse at 15% 10%,rgba(0,180,255,.13),transparent 35%),
-    radial-gradient(ellipse at 90% 30%,rgba(105,75,255,.12),transparent 35%),
+    radial-gradient(ellipse at 10% 0%,#8c69251b,transparent 40%),
+    radial-gradient(ellipse at 90% 35%,#c39a3014,transparent 40%),
     var(--bg);
   min-height:100vh;
-}
-
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.13;
-  z-index:-1;
-  background-image:
-    linear-gradient(rgba(0,229,255,.10) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,229,255,.10) 1px,transparent 1px);
-  background-size:45px 45px;
-  mask-image:linear-gradient(to bottom,black,transparent 85%);
-}
-
-* {
-  scrollbar-width:thin;
-  scrollbar-color:#176b9d #071323;
 }
 
 .topbar {
   position:sticky;
   top:0;
-  z-index:20;
-  background:rgba(5,11,24,.88);
-  backdrop-filter:blur(18px);
+  z-index:10;
+  background:rgba(9,9,9,.94);
+  backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
 }
 
 .nav {
-  max-width:1250px;
+  max-width:1200px;
   margin:auto;
   padding:16px 22px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:15px;
 }
 
@@ -82,144 +62,131 @@ body:before {
   align-items:center;
   gap:12px;
   font-weight:800;
-  letter-spacing:.5px;
+  letter-spacing:1px;
 }
 
 .logo {
-  width:43px;
-  height:43px;
+  width:45px;
+  height:45px;
   display:grid;
   place-items:center;
   border-radius:13px;
-  color:#00121e;
-  font-size:22px;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  box-shadow:0 0 24px #00cfff55;
+  background:linear-gradient(135deg,#fff0ad,#b98529);
+  color:#201606;
+  font-size:25px;
+  box-shadow:0 0 25px #d6a84244;
 }
 
 .brand small {
   display:block;
-  color:var(--cyan);
+  color:var(--gold);
   font-size:10px;
   letter-spacing:2px;
   margin-top:4px;
 }
 
-.nav-right {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  gap:10px;
-}
-
-.status {
-  border:1px solid rgba(0,229,255,.3);
+.nav-status {
+  border:1px solid var(--border);
   border-radius:30px;
-  padding:8px 12px;
-  color:#6af3d2;
+  padding:9px 14px;
+  color:var(--gold);
   font-size:11px;
   letter-spacing:1px;
 }
 
-.status span {
-  color:#49efae;
-  margin-right:5px;
-}
-
 .container {
-  max-width:1250px;
-  padding:28px 22px;
+  max-width:1200px;
+  padding:27px 22px;
   margin:auto;
 }
 
 .hero {
   position:relative;
   overflow:hidden;
-  min-height:310px;
-  padding:42px;
-  border:1px solid rgba(0,229,255,.25);
-  border-radius:25px;
+  padding:48px 40px;
+  border-radius:24px;
+  border:1px solid #cba44d66;
   background:
-    linear-gradient(110deg,rgba(12,35,65,.98),rgba(12,20,48,.91)),
-    var(--panel);
-  box-shadow:0 20px 70px #0005,0 0 35px #00bfff0d;
+    linear-gradient(115deg,#211b10,#17130d 60%,#29200e);
+  box-shadow:0 20px 65px #0008;
 }
 
 .hero:after {
   content:"";
   position:absolute;
-  width:340px;
-  height:340px;
-  border:1px solid #00d9ff33;
+  right:-90px;
+  top:-115px;
+  width:330px;
+  height:330px;
+  border:1px solid #e9c46a55;
   border-radius:50%;
-  right:-80px;
-  top:-80px;
-  box-shadow:0 0 0 35px #00d9ff08,0 0 0 70px #00d9ff05;
+  box-shadow:
+    0 0 0 35px #e9c46a0b,
+    0 0 0 70px #e9c46a08;
 }
 
 .eyebrow {
-  color:var(--cyan);
-  letter-spacing:3px;
+  color:var(--gold);
   font-size:11px;
   font-weight:bold;
+  letter-spacing:3px;
 }
 
 .hero h1 {
-  max-width:720px;
+  max-width:750px;
   font-size:clamp(32px,5vw,55px);
-  line-height:1.12;
-  margin:18px 0;
-  letter-spacing:-1.5px;
+  line-height:1.13;
+  margin:20px 0;
+  letter-spacing:-1px;
 }
 
 .hero h1 span {
-  color:var(--cyan);
-  text-shadow:0 0 30px #00dfff55;
+  color:var(--gold);
+  text-shadow:0 0 28px #e9c46a33;
 }
 
 .hero p {
-  color:#b5c9e2;
-  max-width:620px;
-  line-height:1.8;
+  max-width:650px;
+  color:#d3c6a6;
+  line-height:1.9;
 }
 
-.hero-actions {
-  margin-top:25px;
+.actions {
   display:flex;
   flex-wrap:wrap;
   gap:12px;
+  margin-top:26px;
 }
 
 .btn {
   padding:13px 20px;
-  border-radius:10px;
   border:1px solid var(--border);
-  background:#122943;
-  color:white;
+  border-radius:10px;
+  background:#302516;
+  color:var(--light);
   font-weight:bold;
   cursor:pointer;
   transition:.25s;
 }
 
 .btn.primary {
-  color:#00111c;
   border:0;
-  background:linear-gradient(100deg,var(--cyan),#4d91ff);
-  box-shadow:0 0 22px #00dfff33;
+  color:#201707;
+  background:linear-gradient(110deg,#fff0a7,#d4a449);
+  box-shadow:0 0 25px #d4a44933;
 }
 
 .btn:hover {
   transform:translateY(-3px);
-  border-color:var(--cyan);
-  box-shadow:0 0 20px #00dfff33;
+  border-color:var(--gold);
+  box-shadow:0 8px 25px #d4a44922;
 }
 
 .section-title {
-  margin:36px 0 18px;
+  margin:35px 0 17px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   flex-wrap:wrap;
   gap:10px;
 }
@@ -227,6 +194,7 @@ body:before {
 .section-title h2 {
   margin:0;
   font-size:21px;
+  color:#fff0c4;
 }
 
 .section-title small {
@@ -240,65 +208,72 @@ body:before {
 }
 
 .metric {
-  padding:19px;
+  padding:23px;
   border:1px solid var(--border);
-  border-radius:16px;
-  background:linear-gradient(145deg,#11243d,#091426);
+  border-radius:17px;
+  background:linear-gradient(145deg,#211c12,#12110d);
+  transition:.25s;
 }
 
-.metric .symbol {
-  color:var(--cyan);
-  font-size:23px;
+.metric:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 12px 30px #d4a44912;
+}
+
+.metric-icon {
+  font-size:29px;
+  color:var(--gold);
 }
 
 .metric h3 {
-  margin:12px 0 6px;
-  font-size:17px;
+  margin:14px 0 7px;
 }
 
 .metric p {
   color:var(--muted);
   margin:0;
-  font-size:12px;
+  font-size:13px;
+  line-height:1.7;
 }
 
 .language-panel {
+  margin-top:23px;
+  padding:20px 22px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:linear-gradient(110deg,#1d190f,#13110d);
   display:flex;
   align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
   gap:15px;
-  padding:18px 21px;
-  border-radius:15px;
-  background:rgba(12,28,49,.9);
-  border:1px solid var(--border);
-  margin-top:22px;
 }
 
 .language-panel h3 {
   margin:0;
-  font-size:15px;
+  font-size:16px;
 }
 
 #language {
   display:flex;
-  gap:8px;
   flex-wrap:wrap;
+  gap:9px;
 }
 
 #language button {
-  border:1px solid #245477;
-  background:#0c2037;
-  color:white;
-  padding:10px 17px;
+  padding:11px 18px;
+  border:1px solid #a7833d;
   border-radius:9px;
+  color:var(--light);
+  background:#282113;
   cursor:pointer;
+  transition:.2s;
 }
 
-#language button:hover,
-#language button:focus-visible {
-  background:var(--cyan);
-  color:#00111c;
+#language button:hover {
+  background:var(--gold);
+  color:#201707;
 }
 
 #menu {
@@ -308,43 +283,38 @@ body:before {
 }
 
 #menu button {
-  min-height:135px;
-  padding:18px 12px;
+  min-height:140px;
+  padding:19px 12px;
   border:1px solid var(--border);
   border-radius:17px;
-  background:linear-gradient(145deg,#132a47,#091528);
-  color:#eaf5ff;
+  background:linear-gradient(145deg,#211c12,#12110e);
+  color:var(--light);
   font-size:14px;
   font-weight:bold;
-  line-height:1.5;
   cursor:pointer;
   transition:.25s;
 }
 
 #menu button:hover {
   transform:translateY(-5px);
-  border-color:var(--cyan);
-  background:linear-gradient(145deg,#153b60,#10233e);
-  box-shadow:0 10px 30px #00bfff20;
+  border-color:var(--gold);
+  background:linear-gradient(145deg,#392d17,#21190e);
+  box-shadow:0 12px 30px #d4a44920;
 }
 
 #message {
-  min-height:55px;
   margin-top:20px;
+  min-height:55px;
   padding:22px;
-  border-radius:15px;
-  background:rgba(10,25,44,.92);
   border:1px solid var(--border);
+  border-radius:15px;
+  background:#14120e;
   line-height:1.9;
   overflow-wrap:anywhere;
 }
 
-#message:empty {
-  display:none;
-}
-
 #message a {
-  color:var(--cyan);
+  color:var(--gold);
   font-weight:bold;
 }
 
@@ -357,38 +327,37 @@ body:before {
 }
 
 .quiz-card {
-  position:relative;
-  overflow:hidden;
-  padding:27px;
+  margin-top:35px;
+  padding:29px;
+  border:1px solid #c59c4a55;
   border-radius:20px;
-  border:1px solid rgba(157,115,255,.3);
-  background:linear-gradient(120deg,#151c40,#101b32);
+  background:linear-gradient(120deg,#272013,#17130d);
 }
 
 .quiz-card h2 {
-  margin-top:0;
-  color:#c7b5ff;
+  color:var(--gold);
 }
 
 .quiz-card p {
-  color:#b5c9e2;
-  line-height:1.7;
+  color:#d3c6a6;
+  line-height:1.8;
 }
 
 .quiz-link {
   display:inline-block;
-  padding:13px 21px;
+  margin-top:12px;
+  padding:14px 23px;
   border-radius:10px;
-  color:#071426;
-  background:linear-gradient(100deg,#b99aff,#64caff);
-  text-decoration:none;
+  color:#211706;
+  background:linear-gradient(110deg,#fff0a7,#c9953b);
   font-weight:bold;
+  text-decoration:none;
   transition:.25s;
 }
 
 .quiz-link:hover {
   transform:translateY(-3px);
-  box-shadow:0 0 24px #a88aff55;
+  box-shadow:0 0 25px #d4a44955;
 }
 
 .official-grid {
@@ -398,44 +367,37 @@ body:before {
 }
 
 .official-grid a {
-  text-decoration:none;
-  color:white;
-  background:#0e2038;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:17px;
+  padding:18px;
   text-align:center;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:#19160f;
+  color:#f4dfad;
+  text-decoration:none;
+  font-weight:bold;
   transition:.2s;
 }
 
 .official-grid a:hover {
-  border-color:var(--cyan);
-  color:var(--cyan);
+  border-color:var(--gold);
+  color:var(--gold);
+  transform:translateY(-3px);
 }
 
 .disclaimer {
-  margin:30px 0 0;
+  margin:32px 0;
+  color:#a89b7d;
   text-align:center;
-  color:#8299b6;
   font-size:12px;
   line-height:1.8;
 }
 
-.footer {
+footer {
   border-top:1px solid var(--border);
   text-align:center;
-  color:#7890ae;
-  padding:24px;
+  padding:25px;
+  color:#a99b7b;
   font-size:12px;
-}
-
-@keyframes glow {
-  0%,100% {opacity:.7}
-  50% {opacity:1}
-}
-
-.logo {
-  animation:glow 3s infinite;
 }
 
 @media(max-width:850px) {
@@ -454,16 +416,12 @@ body:before {
     flex-direction:column;
   }
 
-  .nav-right {
-    justify-content:flex-start;
-  }
-
   .container {
-    padding:17px 13px;
+    padding:16px 12px;
   }
 
   .hero {
-    padding:27px 20px;
+    padding:28px 20px;
   }
 
   .hero h1 {
@@ -475,7 +433,7 @@ body:before {
   }
 
   #menu button {
-    min-height:75px;
+    min-height:78px;
   }
 
   .official-grid {
@@ -491,7 +449,6 @@ body:before {
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     scroll-behavior:auto!important;
-    animation:none!important;
     transition:none!important;
   }
 }
@@ -503,185 +460,179 @@ body:before {
 <div class="topbar">
   <nav class="nav">
     <div class="brand">
-      <div class="logo">◈</div>
+      <div class="logo">♛</div>
       <div>
-        INDIAN MARKET AI
-        <small>FINANCIAL KNOWLEDGE SYSTEM</small>
+        INDIAN MARKET ASSISTANT
+        <small>ROYAL FINANCIAL EXPERIENCE</small>
       </div>
     </div>
 
-    <div class="nav-right">
-      <div class="status"><span>●</span> EDUCATION DEMO</div>
-      <div class="status">EN | தமிழ்</div>
-    </div>
+    <div class="nav-status">◆ PREMIUM EDUCATION DEMO</div>
   </nav>
 </div>
 
 <main class="container">
 
-  <section class="hero">
-    <div class="eyebrow">NEXT GENERATION FINANCIAL LEARNING</div>
+<section class="hero">
+  <div class="eyebrow">EXCELLENCE • KNOWLEDGE • FINANCIAL AWARENESS</div>
 
-    <h1>
-      Explore the world of
-      <span>Indian Markets.</span>
-    </h1>
+  <h1>
+    Welcome to the world of
+    <span>Indian Stock Markets.</span>
+  </h1>
 
-    <p id="welcomeText">
-      Your intelligent learning destination for stock market education,
-      derivatives knowledge, investor resources and financial awareness.
-    </p>
+  <p id="welcomeText">
+    Discover stock market education, futures and options knowledge,
+    investor awareness and official financial resources in one
+    premium destination.
+  </p>
 
-    <div class="hero-actions">
-      <button class="btn primary" id="exploreButton" type="button">
-        Explore Services ↓
-      </button>
-
-      <a class="btn" href="./quiz.html"
-         style="text-decoration:none;display:inline-block">
-        Open Quiz Centre ↗
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title">
-      <h2>◈ Platform Overview</h2>
-      <small>Educational tools and resources</small>
-    </div>
-
-    <div class="metrics">
-      <div class="metric">
-        <div class="symbol">◈</div>
-        <h3>Market Education</h3>
-        <p>Understand market fundamentals</p>
-      </div>
-
-      <div class="metric">
-        <div class="symbol">⌁</div>
-        <h3>Derivatives Learning</h3>
-        <p>Explore futures and options concepts</p>
-      </div>
-
-      <div class="metric">
-        <div class="symbol">✧</div>
-        <h3>Investor Awareness</h3>
-        <p>Access official investor resources</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="language-panel" id="language">
-    <h3>🌐 Select Your Language</h3>
-
-    <div>
-      <button id="englishButton" type="button">English</button>
-      <button id="tamilButton" type="button">தமிழ்</button>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="section-title">
-      <h2 id="menuTitle">◈ Explore Services</h2>
-      <small>Choose a learning destination</small>
-    </div>
-
-    <div id="menu">
-      <button id="service0" type="button">
-        <span style="font-size:27px">📊</span><br>
-        Market Updates
-      </button>
-
-      <button id="service1" type="button">
-        <span style="font-size:27px">📚</span><br>
-        Stock Education
-      </button>
-
-      <button id="service2" type="button">
-        <span style="font-size:27px">⌁</span><br>
-        F&O Education
-      </button>
-
-      <button id="service3" type="button">
-        <span style="font-size:27px">🛡</span><br>
-        Help & Support
-      </button>
-
-      <button id="service4" type="button">
-        <span style="font-size:27px">🏢</span><br>
-        Company Disclosures
-      </button>
-    </div>
-
-    <div id="message" aria-live="polite">
-      <p>Select a service to explore.</p>
-    </div>
-
-    <button id="backButton" class="btn hidden" type="button">
-      ← Back
+  <div class="actions">
+    <button class="btn primary" id="exploreButton" type="button">
+      Explore Services ↓
     </button>
-  </section>
 
-  <section class="quiz-card">
-    <div class="eyebrow">KNOWLEDGE • PRACTICE • IMPROVEMENT</div>
-    <h2>🎓 Advanced Quiz Centre</h2>
-
-    <p>
-      Challenge yourself with stock market and F&O quizzes.
-      Improve your understanding through beginner, intermediate
-      and advanced educational questions.
-    </p>
-
-    <a class="quiz-link" href="./quiz.html">
+    <a class="btn" href="./quiz.html"
+       style="text-decoration:none;display:inline-block">
       Enter Quiz Centre →
     </a>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="section-title">
-      <h2>◈ Official Indian Market Resources</h2>
-      <small>External official websites</small>
+<section>
+  <div class="section-title">
+    <h2>♛ Platform Highlights</h2>
+    <small>Knowledge at your fingertips</small>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-icon">📊</div>
+      <h3>Market Education</h3>
+      <p>Learn about equity markets and investing fundamentals.</p>
     </div>
 
-    <div class="official-grid">
-      <a href="https://www.nseindia.com/"
-         target="_blank" rel="noopener noreferrer">
-        NSE INDIA ↗
-      </a>
-
-      <a href="https://www.bseindia.com/"
-         target="_blank" rel="noopener noreferrer">
-        BSE INDIA ↗
-      </a>
-
-      <a href="https://www.sebi.gov.in/"
-         target="_blank" rel="noopener noreferrer">
-        SEBI INDIA ↗
-      </a>
+    <div class="metric">
+      <div class="metric-icon">📈</div>
+      <h3>Futures & Options</h3>
+      <p>Understand derivatives, concepts and associated risks.</p>
     </div>
-  </section>
 
-  <p class="disclaimer">
-    EDUCATIONAL DEMO ONLY · NOT INVESTMENT ADVICE · NO LIVE MARKET
-    DATA CONNECTION · NO BUY / SELL RECOMMENDATIONS.
+    <div class="metric">
+      <div class="metric-icon">🛡️</div>
+      <h3>Investor Awareness</h3>
+      <p>Discover official resources and investor protections.</p>
+    </div>
+  </div>
+</section>
+
+<section class="language-panel" id="language">
+  <h3>🌐 Choose Your Language</h3>
+
+  <div>
+    <button id="englishButton" type="button">English</button>
+    <button id="tamilButton" type="button">தமிழ்</button>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-title">
+    <h2 id="menuTitle">♛ Explore Our Services</h2>
+    <small>Select a destination</small>
+  </div>
+
+  <div id="menu">
+    <button id="service0" type="button">
+      📊<br>Market Updates
+    </button>
+
+    <button id="service1" type="button">
+      📚<br>Stock Education
+    </button>
+
+    <button id="service2" type="button">
+      📈<br>F&O Education
+    </button>
+
+    <button id="service3" type="button">
+      🛡️<br>Help & Support
+    </button>
+
+    <button id="service4" type="button">
+      🏢<br>Company Disclosures
+    </button>
+  </div>
+
+  <div id="message" aria-live="polite">
+    <p>Select a service above to begin.</p>
+  </div>
+
+  <button id="backButton" class="btn hidden" type="button">
+    ← Back
+  </button>
+</section>
+
+<section class="quiz-card">
+  <div class="eyebrow">LEARN • PRACTISE • ACHIEVE</div>
+
+  <h2>🎓 Royal Quiz Centre</h2>
+
+  <p>
+    Test your knowledge with English and Tamil stock market
+    and F&O quizzes. Explore multiple difficulty levels
+    and track your learning progress.
   </p>
+
+  <a class="quiz-link" href="./quiz.html">
+    Start Your Quiz →
+  </a>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>♛ Official Market Resources</h2>
+    <small>Verified official websites</small>
+  </div>
+
+  <div class="official-grid">
+    <a href="https://www.nseindia.com/"
+       target="_blank" rel="noopener noreferrer">
+      NSE INDIA ↗
+    </a>
+
+    <a href="https://www.bseindia.com/"
+       target="_blank" rel="noopener noreferrer">
+      BSE INDIA ↗
+    </a>
+
+    <a href="https://www.sebi.gov.in/"
+       target="_blank" rel="noopener noreferrer">
+      SEBI INDIA ↗
+    </a>
+  </div>
+</section>
+
+<p class="disclaimer">
+  EDUCATIONAL DEMO ONLY · NOT INVESTMENT ADVICE · NO LIVE MARKET
+  DATA CONNECTION · NO BUY / SELL RECOMMENDATIONS.
+</p>
 
 </main>
 
-<footer class="footer">
-  INDIAN MARKET AI · FINANCIAL KNOWLEDGE SYSTEM
+<footer>
+  INDIAN STOCK MARKET ASSISTANT
   <br>
-  Designed for financial education and investor awareness.
+  Royal Financial Learning Experience
 </footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded",function() {
   const explore = document.getElementById("exploreButton");
 
   if (explore) {
-    explore.addEventListener("click", function () {
+    explore.addEventListener("click",function() {
       document.getElementById("services").scrollIntoView({
-        behavior: "smooth"
+        behavior:"smooth"
       });
     });
   }
