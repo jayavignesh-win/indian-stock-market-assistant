@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Market Quiz Centre</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #071426, #142b49);
+  color: white;
+}
+
+.container {
+  max-width: 950px;
+  margin: 20px auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  color: #f5c75e;
+  font-size: 32px;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
+.card {
+  background: #ffffff;
+  color: #172033;
+  padding: 25px;
+  border-radius: 16px;
+  margin: 18px 0;
+  box-shadow: 0 8px 25px #0005;
+}
+
+h2 {
+  color: #142b49;
+}
+
+button, select {
+  padding: 13px 18px;
+  margin: 7px 5px;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button {
+  background: #173b67;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #d49b27;
+  color: #101827;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+select {
+  border: 1px solid #bbb;
+  background: white;
+  color: #172033;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #edf2f8;
+  color: #172033;
+  border: 1px solid #d5deeb;
+  margin: 10px 0;
+}
+
+.option:hover {
+  background: #dce8f8;
+}
+
+.correct {
+  background: #d1fae5 !important;
+  border: 2px solid #16a34a !important;
+}
+
+.wrong {
+  background: #fee2e2 !important;
+  border: 2px solid #dc2626 !important;
+}
+
+#feedback {
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: #edf2f8;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #173b67;
+  margin-bottom: 5px;
+}
+
+footer {
+  text-align: center;
+  color: #cbd5e1;
+  padding: 20px;
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 10px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1 id="pageTitle">🎓 Stock Market Quiz Centre</h1>
+  <p id="subtitle">Learn, practise and improve your market knowledge</p>
+
+  <button id="englishBtn">English</button>
+  <button id="tamilBtn">தமிழ்</button>
+</header>
+
+<section class="card" id="setup">
+  <h2 id="chooseTitle">Choose Your Quiz</h2>
+
+  <p id="categoryLabel">Quiz Category</p>
+  <select id="category">
+    <option value="stock">Stock Market</option>
+    <option value="fo">Futures & Options</option>
+  </select>
+
+  <p id="levelLabel">Difficulty Level</p>
+  <select id="level">
+    <option value="beginner">Beginner</option>
+    <option value="intermediate">Intermediate</option>
+    <option value="advanced">Advanced</option>
+  </select>
+
+  <br>
+  <button id="startBtn">Start Quiz</button>
+  <button id="homeBtn">Main Dashboard</button>
+</section>
+
+<section class="card hidden" id="quiz">
+  <p id="progress">Question 1</p>
+  <h2 id="question"></h2>
+
+  <div id="options"></div>
+
+  <div id="feedback" class="hidden"></div>
+
+  <p id="explanation"></p>
+
+  <button id="nextBtn" class="hidden">Next Question</button>
+</section>
+
+<section class="card hidden" id="result">
+  <h2 id="resultTitle">Quiz Completed!</h2>
+  <h2 id="score"></h2>
+  <p id="resultMessage"></p>
+
+  <button id="retryBtn">Try Again</button>
+  <button id="backBtn">Back to Quiz Centre</button>
+</section>
+
+<section class="card">
+  <h2 id="performanceTitle">📊 Performance Dashboard</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalQuizzes">0</strong>
+      <span id="completedLabel">Completed</span>
+    </div>
+
+    <div class="stat">
+      <strong id="bestScore">0%</strong>
+      <span id="bestLabel">Best Score</span>
+    </div>
+
+    <div class="stat">
+      <strong id="averageScore">0%</strong>
+      <span id="averageLabel">Average Score</span>
+    </div>
+  </div>
+
+  <h3 id="historyTitle">Quiz History</h3>
+  <div id="history"></div>
+
+  <button id="clearHistoryBtn">Clear History</button>
+</section>
+
+<footer>
+  Educational purpose only. This quiz is not investment advice.
+</footer>
+
+</div>
+
+<script>
+const translations = {
+  en: {
+    title: "🎓 Stock Market Quiz Centre",
+    subtitle: "Learn, practise and improve your market knowledge",
+    choose: "Choose Your Quiz",
+    category: "Quiz Category",
+    level: "Difficulty Level",
+    start: "Start Quiz",
+    home: "Main Dashboard",
+    stock: "Stock Market",
+    fo: "Futures & Options",
+    beginner: "Beginner",
+    intermediate: "Intermediate",
+    advanced: "Advanced",
+    question: "Question",
+    next: "Next Question",
+    completed: "Quiz Completed!",
+    retry: "Try Again",
+    back: "Back to Quiz Centre",
+    performance: "📊 Performance Dashboard",
+    completedLabel: "Completed",
+    best: "Best Score",
+    average: "Average Score",
+    history: "Quiz History",
+    clear: "Clear History",
+    correct: "Correct answer!",
+    wrong: "Incorrect answer.",
+    score: "Your score",
+    excellent: "Excellent work!",
+    good: "Good effort! Keep practising.",
+    practice: "Keep learning and try again.",
+    noHistory: "No quiz history yet.",
+    explanation: "Explanation",
+    confirm: "Clear all quiz history?",
+    answer: "Please select an answer."
+  },
+
+  ta: {
+    title: "🎓 பங்குச் சந்தை வினாடி வினா மையம்",
+    subtitle: "கற்றுக்கொள்ளுங்கள், பயிற்சி செய்யுங்கள், அறிவை வளர்த்துக்கொள்ளுங்கள்",
+    choose: "உங்கள் வினாடி வினாவைத் தேர்ந்தெடுக்கவும்",
+    category: "வினா வகை",
+    level: "கடின நிலை",
+    start: "தொடங்குங்கள்",
+    home: "முகப்புப் பக்கம்",
+    stock: "பங்குச் சந்தை",
+    fo: "ஃபியூச்சர்ஸ் மற்றும் ஆப்ஷன்ஸ்",
+    beginner: "தொடக்க நிலை",
+    intermediate: "இடைநிலை",
+    advanced: "மேம்பட்ட நிலை",
+    question: "கேள்வி",
+    next: "அடுத்த கேள்வி",
+    completed: "வினாடி வினா முடிந்தது!",
+    retry: "மீண்டும் முயற்சி",
+    back: "வினா மையத்திற்குத் திரும்பு",
+    performance: "📊 செயல்திறன் பலகை",
+    completedLabel: "முடிக்கப்பட்டவை",
+    best: "சிறந்த மதிப்பெண்",
+    average: "சராசரி மதிப்பெண்",
+    history: "வினா வரலாறு",
+    clear: "வரலாற்றை நீக்கு",
+    correct: "சரியான பதில்!",
+    wrong: "தவறான பதில்.",
+    score: "உங்கள் மதிப்பெண்",
+    excellent: "அற்புதம்! சிறப்பாகச் செய்துள்ளீர்கள்!",
+    good: "நல்ல முயற்சி! தொடர்ந்து பயிற்சி செய்யுங்கள்.",
+    practice: "தொடர்ந்து கற்றுக்கொண்டு மீண்டும் முயற்சி செய்யுங்கள்.",
+    noHistory: "இதுவரை வினா வரலாறு இல்லை.",
+    explanation: "விளக்கம்",
+    confirm: "அனைத்து வினா வரலாற்றையும் நீக்கவா?",
+    answer: "தயவுசெய்து ஒரு பதிலைத் தேர்ந்தெடுக்கவும்."
+  }
+};
+
+const questions = {
+  stock: {
+    beginner: [
+      {
+        q: ["What does a share represent?", "ஒரு பங்கு எதைக் குறிக்கிறது?"],
+        o: [
+          ["Ownership in a company", "ஒரு நிறுவனத்தின் உரிமை"],
+          ["A bank loan", "வங்கிக் கடன்"],
+          ["A tax payment", "வரி செலுத்துதல்"],
+          ["An insurance policy", "காப்பீட்டுக் கொள்கை"]
+        ],
+        a: 0,
+        e: ["A share represents partial ownership in a company.", "ஒரு பங்கு என்பது ஒரு நிறுவனத்தின் பகுதி உரிமையைக் குறிக்கிறது."]
+      },
+      {
+        q: ["What is NSE?", "NSE என்பது என்ன?"],
+        o: [
+          ["National Stock Exchange", "தேசிய பங்குச் சந்தை"],
+          ["National Savings Entity", "தேசிய சேமிப்பு நிறுவனம்"],
+          ["New Securities Enterprise", "புதிய பத்திர நிறுவனம்"],
+          ["National Share Estimate", "தேசிய பங்கு மதிப்பீடு"]
+        ],
+        a: 0,
+        e: ["NSE stands for National Stock Exchange of India.", "NSE என்பது இந்திய தேசிய பங்குச் சந்தை."]
+      },
+      {
+        q: ["What is an IPO?", "IPO என்றால் என்ன?"],
+        o: [
+          ["Initial Public Offering", "முதல் பொது பங்கு வெளியீடு"],
+          ["International Payment Order", "சர்வதேச பண ஆணை"],
+          ["Investment Price Option", "முதலீட்டு விலை விருப்பம்"],
+          ["Indian Public Office", "இந்திய பொது அலுவலகம்"]
+        ],
+        a: 0,
+        e: ["An IPO is when a company offers shares to the public for the first time.", "ஒரு நிறுவனம் முதன்முறையாக பொதுமக்களுக்கு பங்குகளை வழங்குவது IPO ஆகும்."]
+      }
+    ],
+
+    intermediate: [
+      {
+        q: ["What does P/E ratio compare?", "P/E விகிதம் எதை ஒப்பிடுகிறது?"],
+        o: [
+          ["Price to Earnings", "விலையை வருவாயுடன்"],
+          ["Profit to Expense", "லாபத்தை செலவுடன்"],
+          ["Price to Equity only", "விலையை பங்குடன் மட்டும்"],
+          ["Payment to Exchange", "பரிவர்த்தனைக்கு பணம்"]
+        ],
+        a: 0,
+        e: ["P/E compares a company's share price with its earnings per share.", "P/E ஒரு பங்கின் விலையை ஒரு பங்குக்கான வருவாயுடன் ஒப்பிடுகிறது."]
+      },
+      {
+        q: ["What is market capitalisation?", "சந்தை மூலதன மதிப்பு என்றால் என்ன?"],
+        o: [
+          ["Share price multiplied by outstanding shares", "பங்கு விலை × மொத்த நிலுவைப் பங்குகள்"],
+          ["Annual company salary", "ஆண்டு நிறுவன சம்பளம்"],
+          ["Company tax amount", "நிறுவன வரித் தொகை"],
+          ["Daily trading volume", "தினசரி வர்த்தக அளவு"]
+        ],
+        a: 0,
+        e: ["Market capitalisation is share price multiplied by total outstanding shares.", "சந்தை மூலதன மதிப்பு என்பது பங்கு விலையை மொத்த நிலுவைப் பங்குகளால் பெருக்குவது."]
+      }
+    ],
+
+    advanced: [
+      {
+        q: ["What is DCF valuation based on?", "DCF மதிப்பீடு எதன் அடிப்படையில் அமைகிறது?"],
+        o: [
+          ["Discounted future cash flows", "தள்ளுபடி செய்யப்பட்ட எதிர்கால பணப்புழக்கம்"],
+          ["Only historical share prices", "கடந்தகால பங்கு விலைகள் மட்டும்"],
+          ["Daily trading volume", "தினசரி வர்த்தக அளவு"],
+          ["Dividend dates only", "ஈவுத்தொகை தேதிகள் மட்டும்"]
+        ],
+        a: 0,
+        e: ["DCF estimates value using projected future cash flows discounted to present value.", "எதிர்கால பணப்புழக்கத்தை தற்போதைய மதிப்பிற்கு தள்ளுபடி செய்து DCF மதிப்பிடுகிறது."]
+      }
+    ]
+  },
+
+  fo: {
+    beginner: [
+      {
+        q: ["What is a futures contract?", "ஃபியூச்சர்ஸ் ஒப்பந்தம் என்றால் என்ன?"],
+        o: [
+          ["An agreement to transact at a future date", "எதிர்கால தேதியில் பரிவர்த்தனை செய்யும் ஒப்பந்தம்"],
+          ["A savings account", "சேமிப்புக் கணக்கு"],
+          ["An insurance policy", "காப்பீட்டுக் கொள்கை"],
+          ["A fixed deposit", "நிலையான வைப்பு"]
+        ],
+        a: 0,
+        e: ["A futures contract is a standardised agreement to buy or sell an asset at a future date.", "எதிர்கால தேதியில் சொத்தை வாங்க அல்லது விற்கும் தரப்படுத்தப்பட்ட ஒப்பந்தம்."]
+      },
+      {
+        q: ["What does a call option give its buyer?", "கால் ஆப்ஷன் வாங்குபவருக்கு என்ன உரிமை அளிக்கிறது?"],
+        o: [
+          ["Right to buy", "வாங்கும் உரிமை"],
+          ["Right to sell", "விற்கும் உரிமை"],
+          ["Guaranteed profit", "உறுதியான லாபம்"],
+          ["Guaranteed dividend", "உறுதியான ஈவுத்தொகை"]
+        ],
+        a: 0,
+        e: ["A call option gives the buyer the right, but not the obligation, to buy.", "கால் ஆப்ஷன் வாங்குபவருக்கு வாங்கும் உரிமையை வழங்குகிறது; ஆனால் கட்டாயமில்லை."]
+      },
+      {
+        q: ["What is an option premium?", "ஆப்ஷன் பிரீமியம் என்றால் என்ன?"],
+        o: [
+          ["Price paid for an option", "ஆப்ஷனுக்காக செலுத்தும் விலை"],
+          ["Company dividend", "நிறுவன ஈவுத்தொகை"],
+          ["Government tax", "அரசு வரி"],
+          ["Broker salary", "தரகர் சம்பளம்"]
+        ],
+        a: 0,
+        e: ["The premium is the price paid by the option buyer.", "ஆப்ஷன் வாங்குபவர் செலுத்தும் விலையே பிரீமியம்."]
+      }
+    ],
+
+    intermediate: [
+      {
+        q: ["What does implied volatility indicate?", "Implied Volatility எதைக் குறிக்கிறது?"],
+        o: [
+          ["Market expectation of future volatility", "எதிர்கால விலை ஏற்ற இறக்கத்தைப் பற்றிய சந்தை எதிர்பார்ப்பு"],
+          ["Guaranteed future profit", "உறுதியான எதிர்கால லாபம்"],
+          ["Company revenue", "நிறுவன வருவாய்"],
+          ["Dividend percentage", "ஈவுத்தொகை சதவீதம்"]
+        ],
+        a: 0,
+        e: ["Implied volatility reflects the market's expectation of future price fluctuations.", "எதிர்கால விலை மாற்றங்களைப் பற்றிய சந்தையின் எதிர்பார்ப்பை இது காட்டுகிறது."]
+      }
+    ],
+
+    advanced: [
+      {
+        q: ["What does Delta measure in options?", "ஆப்ஷனில் டெல்டா எதை அளவிடுகிறது?"],
+        o: [
+          ["Option price sensitivity to underlying price changes", "அடிப்படை சொத்தின் விலை மாற்றத்தால் ஆப்ஷன் விலை எவ்வளவு மாறுகிறது"],
+          ["Trading volume", "வர்த்தக அளவு"],
+          ["Company revenue", "நிறுவன வருவாய்"],
+          ["Expiry date", "காலாவதி தேதி"]
+        ],
+        a: 0,
+        e: ["Delta estimates how much an option price may change for a one-unit change in the underlying asset price.", "அடிப்படை சொத்தின் விலை ஒரு அலகு மாறும்போது ஆப்ஷன் விலை எவ்வளவு மாறலாம் என்பதை டெல்டா மதிப்பிடுகிறது."]
+      }
+    ]
+  }
+};
+
+let language = "en";
+let quizQuestions = [];
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const $ = id => document.getElementById(id);
+
+function t(key) {
+  return translations[language][key];
+}
+
+function setLanguage(lang) {
+  language = lang;
+
+  const map = {
+    pageTitle: "title",
+    subtitle: "subtitle",
+    chooseTitle: "choose",
+    categoryLabel: "category",
+    levelLabel: "level",
+    startBtn: "start",
+    homeBtn: "home",
+    nextBtn: "next",
+    resultTitle: "completed",
+    retryBtn: "retry",
+    backBtn: "back",
+    performanceTitle: "performance",
+    completedLabel: "completedLabel",
+    bestLabel: "best",
+    averageLabel: "average",
+    historyTitle: "history",
+    clearHistoryBtn: "clear"
+  };
+
+  Object.entries(map).forEach(([id, key]) => {
+    $(id).textContent = t(key);
+  });
+
+  $("category").options[0].textContent = t("stock");
+  $("category").options[1].textContent = t("fo");
+
+  $("level").options[0].textContent = t("beginner");
+  $("level").options[1].textContent = t("intermediate");
+  $("level").options[2].textContent = t("advanced");
+
+  if (!$("quiz").classList.contains("hidden")) {
+    displayQuestion();
+  }
+
+  updateDashboard();
+}
+
+function startQuiz() {
+  const category = $("category").value;
+  const level = $("level").value;
+
+  quizQuestions = questions[category][level];
+
+  currentQuestion = 0;
+  score = 0;
+
+  $("setup").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+
+  displayQuestion();
+}
+
+function displayQuestion() {
+  answered = false;
+
+  const q = quizQuestions[currentQuestion];
+
+  $("progress").textContent =
+    `${t("question")} ${currentQuestion + 1} / ${quizQuestions.length}`;
+
+  $("question").textContent = q.q[language === "en" ? 0 : 1];
+
+  $("options").replaceChildren();
+
+  $("feedback").classList.add("hidden");
+  $("explanation").textContent = "";
+  $("nextBtn").classList.add("hidden");
+
+  q.o.forEach((option, index) => {
+    const btn = document.createElement("button");
+
+    btn.className = "option";
+    btn.textContent = `${String.fromCharCode(65 + index)}. ${option[language === "en" ? 0 : 1]}`;
+
+    btn.addEventListener("click", () => checkAnswer(index));
+
+    $("options").appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  if (answered) return;
+
+  answered = true;
+
+  const q = quizQuestions[currentQuestion];
+  const buttons = $("options").querySelectorAll("button");
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === q.a) {
+      button.classList.add("correct");
+    } else if (index === selected) {
+      button.classList.add("wrong");
+    }
+  });
+
+  const isCorrect = selected === q.a;
+
+  if (isCorrect) score++;
+
+  $("feedback").classList.remove("hidden");
+  $("feedback").textContent = isCorrect ? t("correct") : t("wrong");
+
+  $("feedback").style.background = isCorrect ? "#d1fae5" : "#fee2e2";
+  $("feedback").style.color = isCorrect ? "#166534" : "#991b1b";
+
+  $("explanation").textContent =
+    `${t("explanation")}: ${q.e[language === "en" ? 0 : 1]}`;
+
+  $("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion < quizQuestions.length) {
+    displayQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  const percentage = Math.round(score / quizQuestions.length * 100);
+
+  $("score").textContent =
+    `${t("score")}: ${score} / ${quizQuestions.length} (${percentage}%)`;
+
+  $("resultMessage").textContent =
+    percentage >= 80 ? t("excellent") :
+    percentage >= 50 ? t("good") :
+    t("practice");
+
+  saveResult(percentage);
+}
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem("quizHistory") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveResult(percentage) {
+  const history = getHistory();
+
+  history.push({
+    category: $("category").value,
+    level: $("level").value,
+    score: percentage,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem("quizHistory", JSON.stringify(history));
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+  const history = getHistory();
+
+  const scores = history.map(item => item.score);
+
+  $("totalQuizzes").textContent = history.length;
+
+  $("bestScore").textContent =
+    scores.length ? Math.max(...scores) + "%" : "0%";
+
+  $("averageScore").textContent =
+    scores.length
+      ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) + "%"
+      : "0%";
+
+  $("history").replaceChildren();
+
+  if (!history.length) {
+    $("history").textContent = t("noHistory");
+    return;
+  }
+
+  history.slice().reverse().forEach(item => {
+    const p = document.createElement("p");
+
+    const category = item.category === "stock" ? t("stock") : t("fo");
+    const level = t(item.level);
+
+    p.textContent =
+      `${item.date} | ${category} | ${level} | ${item.score}%`;
+
+    $("history").appendChild(p);
+  });
+}
+
+$("englishBtn").addEventListener("click", () => setLanguage("en"));
+$("tamilBtn").addEventListener("click", () => setLanguage("ta"));
+
+$("startBtn").addEventListener("click", startQuiz);
+$("nextBtn").addEventListener("click", nextQuestion);
+
+$("retryBtn").addEventListener("click", startQuiz);
+
+$("backBtn").addEventListener("click", () => {
+  $("result").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+});
+
+$("homeBtn").addEventListener("click", () => {
+  window.location.href = "/";
+});
+
+$("clearHistoryBtn").addEventListener("click", () => {
+  if (confirm(t("confirm"))) {
+    localStorage.removeItem("quizHistory");
+    updateDashboard();
+  }
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>

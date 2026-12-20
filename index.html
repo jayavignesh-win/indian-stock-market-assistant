@@ -1,0 +1,262 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Stock Market Assistant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #071426, #102b4e);
+  color: #ffffff;
+}
+
+header {
+  text-align: center;
+  padding: 28px 15px;
+  background: linear-gradient(135deg, #071426, #183b63);
+  border-bottom: 2px solid #d6ad55;
+}
+
+.logo {
+  font-size: 36px;
+}
+
+header h1 {
+  color: #f5d27b;
+  margin: 10px 0;
+  font-size: 28px;
+}
+
+header p {
+  color: #dce8f5;
+  margin: 5px;
+}
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #173b64, #102642);
+  border: 1px solid #bd984d;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.hero h2 {
+  color: #f5d27b;
+  font-size: 25px;
+}
+
+.hero p {
+  color: #dce8f5;
+  line-height: 1.7;
+}
+
+.section {
+  background: #102743;
+  border: 1px solid #345273;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.section h2 {
+  color: #f5d27b;
+  text-align: center;
+  margin-top: 0;
+}
+
+.language-grid,
+.service-grid,
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+button,
+.resource-link,
+.quiz-link {
+  display: block;
+  width: 100%;
+  padding: 15px 10px;
+  border: 1px solid #d6ad55;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #214b75, #173451);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover,
+.resource-link:hover,
+.quiz-link:hover {
+  background: linear-gradient(135deg, #d6ad55, #a87a28);
+  color: #071426;
+  transform: translateY(-2px);
+}
+
+.quiz-link {
+  background: linear-gradient(135deg, #d6ad55, #a87a28);
+  color: #071426;
+  font-size: 18px;
+  padding: 20px;
+}
+
+.quiz-link:hover {
+  background: linear-gradient(135deg, #f5d27b, #d6ad55);
+}
+
+#message {
+  color: #ffffff;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#message a {
+  color: #f5d27b;
+}
+
+#disclaimer {
+  color: #c5d2e0;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  padding: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #b8c9dc;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  .language-grid,
+  .service-grid,
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h2 {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🇮🇳 📈</div>
+  <h1>Indian Stock Market Assistant</h1>
+  <p>Your Trusted Indian Market Learning Companion</p>
+  <p>Learn • Understand • Grow</p>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h2>Welcome to Your Premium Market Learning Centre</h2>
+    <p>
+      Explore the Indian stock market, understand investing concepts,
+      learn Futures & Options, and access official market resources.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>🌐 Choose Your Language</h2>
+
+    <div class="language-grid" id="language">
+      <button id="englishButton" type="button">🇬🇧 English</button>
+      <button id="tamilButton" type="button">🇮🇳 தமிழ்</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🎓 Stock Market Quiz Centre</h2>
+    <p style="text-align:center; color:#dce8f5; line-height:1.7;">
+      Test your knowledge with interactive quizzes in English and Tamil.
+      Choose your level and learn while having fun!
+    </p>
+
+    <a class="quiz-link" href="/quiz.html">
+      🎓 Open Stock Market Quiz Centre
+      <br>
+      <span style="font-size:14px;">பங்குச் சந்தை வினா மையம்</span>
+    </a>
+  </section>
+
+  <section class="section">
+    <h2>🌍 Official Market Resources</h2>
+
+    <div class="resource-grid">
+      <a class="resource-link"
+         href="https://www.nseindia.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        📈 NSE India
+      </a>
+
+      <a class="resource-link"
+         href="https://www.bseindia.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        🏛️ BSE India
+      </a>
+
+      <a class="resource-link"
+         href="https://www.sebi.gov.in/"
+         target="_blank"
+         rel="noopener noreferrer">
+        🛡️ SEBI India
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <h2 id="menuTitle">📚 Explore Our Services</h2>
+
+    <div class="service-grid">
+      <button id="service0" type="button">📊 Market Updates</button>
+      <button id="service1" type="button">📘 Stock Education</button>
+      <button id="service2" type="button">📈 F&O Education</button>
+      <button id="service3" type="button">🆘 Help & Support</button>
+      <button id="service4" type="button">🏢 Company Disclosures</button>
+    </div>
+
+    <button id="backButton" type="button"
+            style="display:none; margin-top:15px;">
+      ⬅ Back
+    </button>
+
+    <div id="message" style="margin-top:20px;"></div>
+  </section>
+
+  <section id="disclaimer" class="section">
+    <strong>Educational Disclaimer</strong>
+    <p>
+      This platform provides general stock market education and links
+      to official resources. It does not provide investment advice
