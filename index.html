@@ -43,3 +43,27 @@ function answerNism(i,ok){if(nDone[i])return;nDone[i]=1;if(ok)nScore++;document.
 resetPaper();calcSIP();
 var start=(location.hash||'#home').slice(1);if(!document.getElementById('view-'+start))start='home';show(start);
 </script></body></html>
+<style>.opt{display:inline-block;background:#201b12;color:#fff4d6;border:1px solid #ffffff55;border-radius:999px;padding:11px 18px;margin:6px 6px 6px 0;font-weight:700;cursor:pointer}.opt.selected{border:3px solid #e9c46a;background:#3a2f18}.opt.correct{background:#1d5e38;border-color:#95d5b2}.opt.wrong{background:#5e1d1d;border-color:#ff8fa3}.checkBtn{display:inline-block;background:#e9c46a;color:#17172e;border:0;border-radius:999px;padding:10px 16px;margin:6px 0 14px;font-weight:800;cursor:pointer}.checkBtn:disabled{opacity:.45;cursor:not-allowed}</style>
+<script>(function(){
+function makeQuiz(boxId,scoreId,outId,data,prefix){
+ var sel={},done={},score=0;
+ function render(){
+  sel={};done={};score=0;document.getElementById(scoreId).textContent='0';if(outId)document.getElementById(outId).textContent='';
+  document.getElementById(boxId).innerHTML=data.map(function(q,i){
+   var opts=q.slice(1).map(function(text,j){return '<button type="button" class="opt" id="'+prefix+'-'+i+'-'+j+'" aria-pressed="false" onclick="'+prefix+'Select('+i+','+j+')">'+text+'</button>'}).join('');
+   return '<div><p><strong>'+(i+1)+'. '+q[0]+'</strong></p>'+opts+'<br><button type="button" class="checkBtn" id="'+prefix+'-check-'+i+'" disabled onclick="'+prefix+'Check('+i+')">Check Answer</button> <span id="'+prefix+'-fb-'+i+'" aria-live="polite"></span></div>';
+  }).join('');
+ }
+ window[prefix+'Select']=function(i,j){if(done[i])return;sel[i]=j;data[i].slice(1).forEach(function(_,k){var b=document.getElementById(prefix+'-'+i+'-'+k);b.classList.toggle('selected',k===j);b.setAttribute('aria-pressed',k===j?'true':'false');});document.getElementById(prefix+'-check-'+i).disabled=false;};
+ window[prefix+'Check']=function(i){if(done[i]||sel[i]===undefined)return;done[i]=1;var correctIndex=data[i].correct;var ok=sel[i]===correctIndex;if(ok)score++;document.getElementById(scoreId).textContent=score;data[i].slice(1).forEach(function(_,k){var b=document.getElementById(prefix+'-'+i+'-'+k);b.disabled=true;if(k===correctIndex)b.classList.add('correct');else if(k===sel[i])b.classList.add('wrong');});document.getElementById(prefix+'-check-'+i).disabled=true;document.getElementById(prefix+'-fb-'+i).textContent=ok?'✅ Correct.':'❌ Not correct.';};
+ render();return render;
+}
+var quizData=[['Diversification…','Spreads risk','Guarantees profit'],['NIFTY 50 is…','A single share','An index'],['A SIP return is…','Guaranteed','Market-linked'],['A limit order executes…','At your price or better','At any price always'],['Before investing, first keep…','Borrowed money','An emergency fund'],['SEBI is…','The securities regulator','A stock tip provider'],['Paper trading uses…','Real money','Virtual money'],['Guaranteed stock returns are…','A scam warning sign','Normal and safe']];
+quizData.forEach(function(q){q.correct=(q[1]==='Spreads risk'||q[1]==='At your price or better'||q[1]==='The securities regulator'||q[1]==='A scam warning sign')?0:1;});
+var renderMainQuiz=makeQuiz('quizBox','quizScore','quizOut',quizData,'mainQuiz');
+window.resetQuiz=function(){renderMainQuiz();};
+var nismData=[['NAV is calculated from…','Manager opinion only','Net assets ÷ units outstanding'],['SIP mainly helps with…','Disciplined regular investing','Guaranteed returns'],['Call option buyer has…','Obligation to buy always','Right, not obligation, to buy'],['Research Analyst must…','Disclose conflicts','Guarantee target prices'],['Client complaint: you should…','Ignore it','Follow grievance process']];
+nismData[0].correct=1;nismData[1].correct=0;nismData[2].correct=1;nismData[3].correct=0;nismData[4].correct=1;
+var renderNismQuiz=makeQuiz('nismQuiz','nismScore','nismOut',nismData,'nismQuiz');
+var nismSection=document.getElementById('view-nism');var resetBtn=document.createElement('button');resetBtn.className='btn btn2';resetBtn.textContent='↺ Reset NISM Quiz';resetBtn.onclick=function(){renderNismQuiz();};nismSection.appendChild(resetBtn);
+})();</script>
