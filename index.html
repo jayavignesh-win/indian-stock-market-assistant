@@ -79,3 +79,5 @@ window.trade=function(i,side){var beforeCash=cash,beforeQty=stocks[i].q;origTrad
 window.resetPaper=function(){origReset();document.getElementById('dematLedger').innerHTML='<li>Account reset to virtual ₹1,00,000. No transactions yet.</li>';updateDemat();};
 updateDemat();
 })();</script>
+<style>button,.btn,.opt,.checkBtn{min-height:48px;font-size:16px}nav.menu button,.bottom button{min-height:52px;padding:12px 16px}.card{box-shadow:0 8px 24px rgba(0,0,0,.25)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #bde0fe;outline-offset:2px}.view.active{animation:fade .18s ease-in}@keyframes fade{from{opacity:.4}to{opacity:1}}</style>
+<script>(function(){var labels={home:'🏠 Home • முகப்பு',lessons:'📚 Lessons • பாடங்கள்',quiz:'🧠 Quiz • வினாடி வினா',paper:'📝 Paper Trading • பயிற்சி',sip:'🧮 SIP • கணிப்பான்',nism:'🎓 NISM Prep • தேர்வு',awareness:'🛡️ Awareness • விழிப்புணர்வு'};document.querySelectorAll('[data-view]').forEach(function(b){var k=b.getAttribute('data-view');if(labels[k])b.textContent=labels[k];b.setAttribute('aria-label',labels[k]||k);});})();</script>
